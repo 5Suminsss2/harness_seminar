@@ -1,0 +1,84 @@
+.work-type-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: var(--space-3);
+}
+
+.work-type-option {
+  padding: var(--space-4);
+  border: var(--border-thin-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+.work-type-option:hover {
+  background: var(--color-surface-muted);
+}
+
+.work-type-option--selected {
+  background: var(--color-action);
+  color: var(--color-text-inverse);
+  border-color: var(--color-action);
+}
+
+.step-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.step-actions--end {
+  justify-content: flex-end;
+}
+
+.step-indicator {
+  display: flex;
+  gap: var(--space-2);
+  margin-bottom: var(--space-5);
+}
+
+.step-indicator__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-border-strong);
+}
+
+.step-indicator__dot--active {
+  background: var(--color-action);
+}
+
+.analysis-result {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+}
+
+.analysis-result dt {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-1);
+}
+
+.analysis-result dd {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.analysis-result__colors {
+  display: flex;
+  gap: var(--space-2);
+}
+
+/* AI-analyzed colors are user-facing DATA, not UI chrome — so they are the
+   one place a dynamic (non-token) color value is expected. */
+.color-chip {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  border: var(--border-thin);
+}

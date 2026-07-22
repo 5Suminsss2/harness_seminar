@@ -1,0 +1,78 @@
+/* Front/back keep the same aspect ratio at every breakpoint (CLAUDE.md:
+   "모바일과 데스크톱에서 동일한 티켓 비율 유지"). */
+.ticket-card {
+  width: 100%;
+  max-width: var(--ticket-max-width);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.ticket-face {
+  position: relative;
+  width: 100%;
+  aspect-ratio: var(--ticket-aspect-ratio);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: var(--border-thin);
+  background: var(--color-surface);
+}
+
+.ticket-face__art {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ticket-face--back {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: var(--space-6) var(--space-5);
+  background: var(--color-surface);
+}
+
+.ticket-face--back::before {
+  content: '';
+  position: absolute;
+  inset: var(--space-3);
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  pointer-events: none;
+}
+
+.ticket-back__work-type {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.ticket-back__title {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  margin-top: var(--space-2);
+}
+
+.ticket-back__summary {
+  color: var(--color-text-muted);
+  line-height: 1.6;
+  margin-top: var(--space-4);
+}
+
+.ticket-back__meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  border-top: var(--border-thin);
+  padding-top: var(--space-3);
+}
+
+.ticket-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}

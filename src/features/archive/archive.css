@@ -1,0 +1,41 @@
+.archive-toolbar {
+  display: flex;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+
+.ticket-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: var(--space-5);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ticket-grid-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  text-decoration: none;
+  color: inherit;
+}
+
+.ticket-grid-item__thumb {
+  width: 100%;
+  aspect-ratio: var(--ticket-aspect-ratio);
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  border: var(--border-thin);
+  display: block;
+}
+
+.ticket-grid-item__title {
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.ticket-grid-item__type {
+  align-self: flex-start;
+}

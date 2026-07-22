@@ -15,15 +15,15 @@
 - [작업 시작 전 체크](#작업-시작-전-체크)
 
 ## 스택
-React + TypeScript + Vite · Tailwind CSS · Zustand · React Router · Supabase (Auth/DB/Storage/Edge Functions) · OpenAI API(서버 경유)
+React + TypeScript + Vite · 순수 CSS(CSS 변수 토큰, Tailwind 아님 — [DESIGN.md](docs/DESIGN.md) 결정 사항 참고) · Zustand · React Router · Supabase(Auth/DB/Storage/Edge Functions, 현재는 mock — [DATABASE.md](docs/DATABASE.md)) · OpenAI API(서버 경유, 현재는 mock — [AI_GENERATION.md](docs/AI_GENERATION.md))
 
 ## 명령어
-프로젝트가 아직 스캐폴딩되지 않았다 (아래는 스캐폴딩 이후 유효할 예정 명령).
 - `npm run dev` — 개발 서버 (Vite)
 - `npm run typecheck` — `tsc --noEmit`
 - `npm run lint` — eslint
 - `npm run format` — prettier --write
-- `npm test` — 유닛/컴포넌트 테스트
+- `npm test` — Vitest 유닛 테스트
+- `npm run test:e2e` — Playwright 브라우저 테스트 (mobile/tablet/desktop)
 - `npm run build` — 프로덕션 빌드
 
 ## 불변식 (Invariants)
@@ -52,10 +52,11 @@ React + TypeScript + Vite · Tailwind CSS · Zustand · React Router · Supabase
 | 공용 UI 컴포넌트 | `src/components/ui/**` |
 | 도메인 컴포넌트 | `src/features/<domain>/**` |
 | Zustand 스토어 | `src/stores/**` (서버 상태/UI 상태 분리, [FRONTEND.md](docs/FRONTEND.md)) |
-| Supabase 클라이언트/쿼리 | `src/lib/supabase/**` |
-| OpenAI 호출 (서버 전용) | `supabase/functions/**` — 클라이언트(`src/`)에서 직접 호출 금지 |
+| 백엔드 어댑터(Supabase 대응) | `src/lib/backend/**` — `backend` export 하나만 교체하면 mock→실제 Supabase 전환 |
+| AI 어댑터(OpenAI 대응) | `src/lib/ai/**` — `aiAdapter` export 하나만 교체 |
+| OpenAI 호출 (서버 전용, 실제 연동 시) | `supabase/functions/**` — 클라이언트(`src/`)에서 직접 호출 금지 |
 | 공용 타입 | `src/types/**` |
-| 디자인 토큰 | `src/styles/**`, `tailwind.config.ts` |
+| 디자인 토큰 | `src/styles/global.css` |
 
 ## 작업 종류별 참고 지도
 | 작업 | 먼저 읽을 문서 | 사용할 Skill |
@@ -109,7 +110,7 @@ npm run metrics:report
 ```
 
 ## 작업 시작 전 체크
-1. 이 프로젝트는 아직 `npm create vite@latest`로 스캐폴딩되지 않았다. 첫 작업은 스캐폴딩부터.
+1. Supabase/OpenAI는 아직 실제 연동되지 않았다 — `src/lib/backend`, `src/lib/ai`가 각각 mock으로 동작한다. 전환 방법은 [DATABASE.md](docs/DATABASE.md), [AI_GENERATION.md](docs/AI_GENERATION.md) 참고.
 2. hook은 1차 방어선이다. 최종 판단은 사람 또는 `/review`가 한다.
 3. 현재 코드와 맞지 않는 오래된 문서를 발견하면 즉시 고치거나 [`docs/exec-plans/tech-debt.md`](docs/exec-plans/tech-debt.md)에 기록한다 — 방치하지 않는다.
 4. 새 규칙이 필요하면 이 파일이 아니라 해당 `docs/*.md`에 적고, 여기에는 표 한 줄만 추가한다.

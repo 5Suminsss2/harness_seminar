@@ -1,0 +1,23 @@
+.auth-form {
+  max-width: 360px;
+  margin: var(--space-7) auto;
+}
+
+.auth-form__footer {
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+.auth-form__footer a {
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+.auth-form__notice {
+  background: var(--color-success-bg);
+  color: var(--color-success);
+  border-radius: var(--radius-sm);
+  padding: var(--space-3);
+  font-size: 0.9rem;
+}

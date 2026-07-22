@@ -32,6 +32,11 @@ supabase/.temp
 # Transient control/harness mode switch (see .metrics/scripts/toggle-mode.mjs)
 .metrics/.harness-backup/
 
+# Playwright — HTML report is regenerable; screenshots under test-results/
+# are kept as browser-test evidence (see docs/TESTING.md)
+playwright-report/
+test-results/.last-run.json
+
 # Misc
 .DS_Store
 *.log

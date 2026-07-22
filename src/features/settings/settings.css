@@ -1,0 +1,8 @@
+.settings-view {
+  padding: var(--space-6) 0 var(--space-8);
+  max-width: 560px;
+}
+
+.settings-view__danger {
+  border-color: var(--color-danger);
+}
