@@ -1,0 +1,1 @@
+각 실행(run) 종료 시 end-run.mjs가 이 폴더에 <mode>-run<N>-<timestamp>.json 파일을 생성한다. 원본 데이터이므로 생성 후 수정·삭제하지 않는다.

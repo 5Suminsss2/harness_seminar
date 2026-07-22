@@ -1,0 +1,37 @@
+# Node
+node_modules/
+npm-debug.log*
+
+# Vite
+dist/
+dist-ssr/
+*.local
+
+# Env — real values never committed (see CLAUDE.md invariant 1)
+.env
+.env.local
+.env.*.local
+.env.production
+.env.development
+.env.staging
+
+# Generated ticket images / large assets (see CLAUDE.md invariant 13)
+public/generated/
+*.tmp.png
+*.tmp.jpg
+*.tmp.jpeg
+*.tmp.webp
+
+# Supabase local dev
+supabase/.branches
+supabase/.temp
+
+# Claude Code local overrides
+.claude/settings.local.json
+
+# Transient control/harness mode switch (see .metrics/scripts/toggle-mode.mjs)
+.metrics/.harness-backup/
+
+# Misc
+.DS_Store
+*.log

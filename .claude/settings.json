@@ -1,0 +1,129 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard-secrets.js\"",
+            "shell": "bash",
+            "timeout": 10,
+            "statusMessage": "비밀키·보호 파일 확인 중..."
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/commit-guard.js\"",
+            "shell": "bash",
+            "if": "Bash(git commit *)",
+            "timeout": 300,
+            "statusMessage": "커밋 전 typecheck/lint/test/build 검증 중..."
+          }
+        ]
+      },
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.metrics/scripts/record-event.mjs\" --hook=PreToolUse 2>/dev/null || true",
+            "shell": "bash",
+            "timeout": 5,
+            "statusMessage": "측정 이벤트 기록 중..."
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/format-on-write.js\" 2>/dev/null || true",
+            "shell": "bash",
+            "timeout": 30,
+            "statusMessage": "포맷팅/린트 자동수정 중..."
+          }
+        ]
+      },
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.metrics/scripts/record-event.mjs\" --hook=PostToolUse 2>/dev/null || true",
+            "shell": "bash",
+            "timeout": 5,
+            "statusMessage": "측정 이벤트 기록 중..."
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.metrics/scripts/record-event.mjs\" --hook=PostToolUseFailure 2>/dev/null || true",
+            "shell": "bash",
+            "timeout": 5,
+            "statusMessage": "측정 이벤트 기록 중..."
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.metrics/scripts/record-event.mjs\" --hook=SessionStart 2>/dev/null || true",
+            "shell": "bash",
+            "timeout": 5,
+            "statusMessage": "측정 세션 시작 기록 중..."
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.metrics/scripts/record-event.mjs\" --hook=UserPromptSubmit 2>/dev/null || true",
+            "shell": "bash",
+            "timeout": 5,
+            "statusMessage": "측정 이벤트 기록 중..."
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "agent",
+            "prompt": "이 hook 입력 JSON($ARGUMENTS)의 transcript_path가 가리키는 이번 세션 transcript를 읽어라. 실질적인 코드/문서 변경(Write, Edit 등 파일 수정)이 있었던 세션이면 docs/SESSION_LOG.md 파일의 '# 세션 로그' 제목 바로 아래에 '## <YYYY-MM-DD HH:MM>' 헤딩과 함께(최신 항목이 위로 오도록, append 금지) 다음 세 가지를 짧은 불릿으로 기록하라: (1) 변경된 파일/기능 요약, (2) typecheck·lint·test·build 등 검증 결과(실행하지 않았다면 '미실행'이라고 명시), (3) 남은 작업(TODO). 순수 대화/질문 응답만 있었던 세션이면 아무 파일도 수정하지 말고 종료하라. 사용자의 감상문 원문·개인정보·시크릿 값으로 보이는 내용은 요약에 그대로 포함하지 마라.",
+            "model": "claude-haiku-4-5-20251001",
+            "timeout": 120,
+            "statusMessage": "세션 요약을 docs/SESSION_LOG.md에 기록하는 중..."
+          },
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.metrics/scripts/record-event.mjs\" --hook=Stop 2>/dev/null || true",
+            "shell": "bash",
+            "timeout": 10,
+            "statusMessage": "측정 세션 종료 기록 중..."
+          }
+        ]
+      }
+    ]
+  }
+}

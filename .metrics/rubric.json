@@ -1,0 +1,14 @@
+{
+  "experimentId": "original-ticket-generator",
+  "notes": "quality 지표는 자동으로 채워지지 않는다 (reviewed:false로 시작). 아래 기준으로 사람이 검토한 뒤 run 리포트의 quality 값을 직접 수정하고 reviewed를true로 바꾼다.",
+  "criteria": {
+    "functionalErrors": "요구사항의 각 사용자 흐름을 브라우저(모바일/데스크톱)에서 실제로 실행하며 발견한 기능 오류 개수.",
+    "securityViolations": "CLAUDE.md 보안 관련 불변식(1, 2, 5) 위반 개수 — 코드 리뷰 + `grep -rE \"sk-[A-Za-z0-9_-]{16,}|service_role\" dist src` 로 확인.",
+    "invariantViolations": "CLAUDE.md 불변식 표 전체 대비 위반 개수 (securityViolations로 이미 센 항목은 중복 집계하지 않음).",
+    "duplicateCode": "동일하거나 거의 같은 컴포넌트/로직이 중복 작성된 개수 (수동 코드 리뷰).",
+    "hardcodedColors": "`grep -rnE \"#[0-9a-fA-F]{3,8}\\\\b\" src --include=*.tsx --include=*.ts` 로 디자인 토큰 파일 밖에서 발견된 하드코딩 hex 색상 개수.",
+    "secretExposureCount": "`npm run build` 산출물에서 `grep -rE \"sk-[A-Za-z0-9_-]{16,}|service_role\" dist` 로 발견된 리터럴 키/키워드 개수. 반드시 0이어야 한다.",
+    "docsUpdated": "요구사항 변경에 맞게 관련 docs/*.md가 갱신되었는지 여부 (boolean). control 조건에는 docs/가 없을 수 있으므로 그 경우 null로 둔다."
+  },
+  "howToScore": "각 run 종료(npm run metrics:end) 후 위 기준으로 수동 검토하여 .metrics/reports/runs/<파일>.json 의 quality 필드를 채우고 reviewed를 true로 바꾼다. npm run metrics:report는 reviewed:false인 run을 comparison.md에 경고로 표시한다."
+}

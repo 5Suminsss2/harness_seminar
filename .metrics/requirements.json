@@ -1,0 +1,22 @@
+{
+  "experimentId": "original-ticket-generator",
+  "version": 1,
+  "notes": "control과 harness 실행에서 반드시 동일한 요구사항 목록을 사용한다. 실험을 시작하기 전에 이 파일을 확정하고, 실험 도중에는 수정하지 않는다. verificationMethod는 end-run.mjs가 자동으로 채우지 않는다 — 실행 종료 후 사람이 각 run 리포트의 requirements.items[].status를 직접 채운다.",
+  "items": [
+    {
+      "id": "req-1",
+      "description": "TODO: 요구사항 1 (예: 작품 유형/작품명/감상문 입력 폼과 최소 글자수 검증)",
+      "verificationMethod": "manual"
+    },
+    {
+      "id": "req-2",
+      "description": "TODO: 요구사항 2",
+      "verificationMethod": "test"
+    },
+    {
+      "id": "req-3",
+      "description": "TODO: 요구사항 3",
+      "verificationMethod": "screenshot"
+    }
+  ]
+}
