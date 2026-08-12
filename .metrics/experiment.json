@@ -4,10 +4,16 @@
   "createdAt": "2026-07-22T00:00:00.000Z",
   "modes": ["control", "harness"],
   "minRunsPerMode": 3,
-  "model": "TODO: 실험에 사용할 정확한 모델 ID를 기록하세요 (예: claude-sonnet-5). control/harness 동일해야 함.",
-  "notes": "TODO: 실행 순서(번갈아/무작위), 실제 실행 날짜, 실행자를 실행할 때마다 아래 표에 기록하세요.",
+  "model": "claude-sonnet-5",
+  "notes": "과제: SNS 공유 기능 추가 (requirements.json v2). dev_harness/dev_control 브랜치가 동일 베이스 커밋(3a144f5)에서 분기되어 있음. 실행 순서/날짜는 아래 runLog에 실제로 실행할 때마다 기록.",
   "runLog": [
-    { "mode": "", "run": null, "order": null, "date": "", "note": "" }
+    {
+      "mode": "harness",
+      "run": 2,
+      "order": 1,
+      "date": "2026-07-23",
+      "note": "dev_harness 브랜치, 이 저장소에서 진행. 소요 3023초. requirements 3/3 completed(자체 검토, 사람 재검토 권장 — reports/runs/harness-run1-*.json의 manualReview.notes 참고)."
+    }
   ],
   "fairnessInvariants": [
     "control과 harness에서 동일한 모델과 동일한 설정을 사용한다.",

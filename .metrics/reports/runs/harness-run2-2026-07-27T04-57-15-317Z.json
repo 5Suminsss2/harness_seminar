@@ -1,0 +1,117 @@
+{
+  "experimentId": "original-ticket-generator",
+  "mode": "harness",
+  "run": 2,
+  "startedAt": "2026-07-27T04:10:48.647Z",
+  "endedAt": "2026-07-27T04:57:15.317Z",
+  "durationSeconds": 2787,
+  "timing": {
+    "firstEditSeconds": 1658,
+    "firstRunSuccessSeconds": null,
+    "firstTypecheckPassSeconds": 1767,
+    "firstLintPassSeconds": 1809,
+    "firstTestPassSeconds": 1939,
+    "firstBuildPassSeconds": 1947,
+    "allRequirementsCompleteSeconds": null
+  },
+  "claudeQuestions": {
+    "total": 0,
+    "clarification": 0,
+    "decision": 0,
+    "permission": 0,
+    "blocker": 0,
+    "optional": 0
+  },
+  "userInterventions": {
+    "total": 1,
+    "corrections": 0,
+    "repeatedInstructions": 0,
+    "userReportedErrors": 1,
+    "manualCodeChanges": 0,
+    "environmentInterruptions": 0
+  },
+  "toolUsage": {
+    "totalSteps": 81,
+    "commands": 24,
+    "fileReads": 27,
+    "fileWrites": 16,
+    "repeatedFileEdits": 3,
+    "testRuns": 3,
+    "failedCommands": 1,
+    "errorFixTimeSeconds": null,
+    "reworkCount": null
+  },
+  "verification": {
+    "typecheckAttempts": 2,
+    "lintAttempts": 1,
+    "testAttempts": 3,
+    "buildAttempts": 1,
+    "typecheckFailures": 0,
+    "lintFailures": 0,
+    "testFailures": 0,
+    "buildFailures": 0,
+    "typecheckPassed": true,
+    "lintPassed": true,
+    "testsPassed": true,
+    "buildPassed": true
+  },
+  "requirements": {
+    "total": 3,
+    "completed": 0,
+    "unverified": 3,
+    "completionRate": 0,
+    "items": [
+      {
+        "id": "req-1",
+        "description": "티켓 상세/미리보기 화면에 '공유하기' 버튼이 있다. 클릭 시 Web Share API(navigator.share)를 지원하는 브라우저에서는 네이티브 공유 시트가 뜨고, 미지원 브라우저에서는 대체 동작(예: 이미지 다운로드 또는 클립보드 복사)으로 폴백한다.",
+        "status": "unverified",
+        "evidence": []
+      },
+      {
+        "id": "req-2",
+        "description": "공유용 이미지는 기존 '이미지 저장'(PNG, 앞+뒷면 합본) 결과물과 별개로, SNS(인스타그램 스토리 등) 세로 비율에 맞춰 앞면 아트 중심으로 최적화되어 생성된다.",
+        "status": "unverified",
+        "evidence": []
+      },
+      {
+        "id": "req-3",
+        "description": "공유 기능 사용 중 오류(이미지 생성 실패, 공유 API 미지원/취소 등)가 조용히 무시되지 않고 사용자에게 명확한 오류/안내 상태로 표시된다.",
+        "status": "unverified",
+        "evidence": []
+      }
+    ]
+  },
+  "quality": {
+    "functionalErrors": 0,
+    "securityViolations": 0,
+    "invariantViolations": 0,
+    "duplicateCode": 0,
+    "hardcodedColors": 0,
+    "secretExposureCount": 0,
+    "docsUpdated": null,
+    "reviewed": false
+  },
+  "tokens": {
+    "input": null,
+    "output": null,
+    "cache": null,
+    "estimatedCost": null,
+    "contextCompactions": null
+  },
+  "manualReview": {
+    "candidates": [
+      {
+        "line": 23,
+        "kind": "possible_error_report"
+      }
+    ],
+    "transcriptAnalyzed": true,
+    "transcriptParseWarnings": 0,
+    "reviewedByHuman": false,
+    "notes": ""
+  },
+  "meta": {
+    "generatedBy": "end-run.mjs",
+    "eventsCounted": 175
+  }
+}

@@ -11,7 +11,8 @@ import { CheckIcon, ChevronLeftIcon, DownloadIcon, RefreshIcon } from '../../com
 import { TicketFront } from '../ticket-preview/TicketFront';
 import { TicketBack } from '../ticket-preview/TicketBack';
 import { downloadTicketImage } from '../ticket-preview/exportTicketImage';
-import type { Ticket } from '../../types/ticket';
+import { TicketShareButton } from '../ticket-preview/TicketShareButton';
+import type { AnalysisResult, Ticket } from '../../types/ticket';
 
 function createId(): string {
   return `ticket_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
@@ -90,20 +91,27 @@ export function PreviewStep() {
     }
   }
 
-  async function handleDownload() {
-    if (!analysis || !artDataUrl || !workTypeLabel) return;
-    const previewTicket: Ticket = {
+  function buildPreviewTicket(
+    nonNullAnalysis: AnalysisResult,
+    nonNullArtDataUrl: string,
+    nonNullWorkTypeLabel: string,
+  ): Ticket {
+    return {
       id: 'preview',
       ownerId: user?.id ?? null,
       workTypeId: workTypeId ?? '',
-      workTypeLabel,
+      workTypeLabel: nonNullWorkTypeLabel,
       title,
       reviewText,
-      analysis,
-      art: { variantSeed: artVariantSeed, frontImageDataUrl: artDataUrl },
+      analysis: nonNullAnalysis,
+      art: { variantSeed: artVariantSeed, frontImageDataUrl: nonNullArtDataUrl },
       createdAt: new Date().toISOString(),
     };
-    await downloadTicketImage(previewTicket);
+  }
+
+  async function handleDownload() {
+    if (!analysis || !artDataUrl || !workTypeLabel) return;
+    await downloadTicketImage(buildPreviewTicket(analysis, artDataUrl, workTypeLabel));
   }
 
   if (artStatus === 'loading') {
@@ -144,6 +152,7 @@ export function PreviewStep() {
         >
           이미지 저장
         </Button>
+        <TicketShareButton ticket={buildPreviewTicket(analysis, artDataUrl, workTypeLabel)} />
         <Button
           variant="primary"
           icon={<CheckIcon size="sm" />}

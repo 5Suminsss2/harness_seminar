@@ -8,6 +8,7 @@ import { Button } from '../../components/ui/Button';
 import { ChevronLeftIcon, DownloadIcon } from '../../components/ui/Icon';
 import { TicketCard } from '../ticket-preview/TicketCard';
 import { downloadTicketImage } from '../ticket-preview/exportTicketImage';
+import { TicketShareButton } from '../ticket-preview/TicketShareButton';
 import '../ticket-preview/ticket-preview.css';
 import '../ticket-create/ticket-create.css';
 import './ticket-detail.css';
@@ -18,9 +19,7 @@ export function TicketDetailView() {
   const user = useAuthStore((s) => s.user);
   const status = useTicketDataStore((s) => s.status);
   const fetchTickets = useTicketDataStore((s) => s.fetchTickets);
-  const ticket = useTicketDataStore((s) =>
-    id ? s.tickets.find((t) => t.id === id) : undefined,
-  );
+  const ticket = useTicketDataStore((s) => (id ? s.tickets.find((t) => t.id === id) : undefined));
 
   useEffect(() => {
     if (status === 'idle') {
@@ -74,13 +73,16 @@ export function TicketDetailView() {
           </div>
         </dl>
       </section>
-      <Button
-        variant="secondary"
-        icon={<DownloadIcon size="sm" />}
-        onClick={() => void downloadTicketImage(ticket)}
-      >
-        이미지 저장
-      </Button>
+      <div className="ticket-actions">
+        <Button
+          variant="secondary"
+          icon={<DownloadIcon size="sm" />}
+          onClick={() => void downloadTicketImage(ticket)}
+        >
+          이미지 저장
+        </Button>
+        <TicketShareButton ticket={ticket} />
+      </div>
     </div>
   );
 }

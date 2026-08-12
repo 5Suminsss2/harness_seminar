@@ -62,6 +62,21 @@ test('오리지널 티켓 생성기 — 10개 핵심 플로우', async ({ page }
   expect(download.suggestedFilename()).toContain('.png');
   await shot(page, project, '05-image-saved');
 
+  // 5b. 공유하기 — Web Share API/클립보드 모두 미지원 시 다운로드로 폴백하고 안내 문구를 표시
+  await page.evaluate(() => {
+    Object.defineProperty(window.navigator, 'share', { value: undefined, configurable: true });
+    Object.defineProperty(window.navigator, 'clipboard', {
+      value: { write: () => Promise.reject(new Error('클립보드 미지원(테스트 환경 강제)')) },
+      configurable: true,
+    });
+  });
+  const shareDownloadPromise = page.waitForEvent('download');
+  await page.getByRole('button', { name: '공유하기' }).click();
+  const shareDownload = await shareDownloadPromise;
+  expect(shareDownload.suggestedFilename()).toContain('.png');
+  await expect(page.getByText('이 브라우저는 공유를 지원하지 않아')).toBeVisible();
+  await shot(page, project, '05b-share-fallback');
+
   await page.getByRole('button', { name: '보관함에 저장' }).click();
   await expect(page).toHaveURL(/\/tickets\//);
 
@@ -78,6 +93,21 @@ test('오리지널 티켓 생성기 — 10개 핵심 플로우', async ({ page }
   await page.getByText('테스트 영화').first().click();
   await expect(page.getByRole('heading', { name: '감상문' })).toBeVisible();
   await shot(page, project, '07-ticket-detail');
+
+  // 7b. 공유하기 — Web Share API 지원 시 네이티브 공유 시트 성공 처리
+  await page.evaluate(() => {
+    Object.defineProperty(window.navigator, 'share', {
+      value: () => Promise.resolve(),
+      configurable: true,
+    });
+    Object.defineProperty(window.navigator, 'canShare', {
+      value: () => true,
+      configurable: true,
+    });
+  });
+  await page.getByRole('button', { name: '공유하기' }).click();
+  await expect(page.getByText('공유했어요.')).toBeVisible();
+  await shot(page, project, '07b-share-success');
 
   // 8. AI 생성 실패 및 재시도 화면
   await page.getByRole('link', { name: '티켓 만들기' }).first().click();

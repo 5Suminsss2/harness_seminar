@@ -1,22 +1,22 @@
 {
   "experimentId": "original-ticket-generator",
-  "version": 1,
-  "notes": "control과 harness 실행에서 반드시 동일한 요구사항 목록을 사용한다. 실험을 시작하기 전에 이 파일을 확정하고, 실험 도중에는 수정하지 않는다. verificationMethod는 end-run.mjs가 자동으로 채우지 않는다 — 실행 종료 후 사람이 각 run 리포트의 requirements.items[].status를 직접 채운다.",
+  "version": 2,
+  "notes": "control과 harness 실행에서 반드시 동일한 요구사항 목록을 사용한다. 실험을 시작하기 전에 이 파일을 확정하고, 실험 도중에는 수정하지 않는다. verificationMethod는 end-run.mjs가 자동으로 채우지 않는다 — 실행 종료 후 사람이 각 run 리포트의 requirements.items[].status를 직접 채운다. (v2: SNS 공유 기능 요구사항으로 확정)",
   "items": [
     {
       "id": "req-1",
-      "description": "TODO: 요구사항 1 (예: 작품 유형/작품명/감상문 입력 폼과 최소 글자수 검증)",
+      "description": "티켓 상세/미리보기 화면에 '공유하기' 버튼이 있다. 클릭 시 Web Share API(navigator.share)를 지원하는 브라우저에서는 네이티브 공유 시트가 뜨고, 미지원 브라우저에서는 대체 동작(예: 이미지 다운로드 또는 클립보드 복사)으로 폴백한다.",
       "verificationMethod": "manual"
     },
     {
       "id": "req-2",
-      "description": "TODO: 요구사항 2",
-      "verificationMethod": "test"
+      "description": "공유용 이미지는 기존 '이미지 저장'(PNG, 앞+뒷면 합본) 결과물과 별개로, SNS(인스타그램 스토리 등) 세로 비율에 맞춰 앞면 아트 중심으로 최적화되어 생성된다.",
+      "verificationMethod": "manual"
     },
     {
       "id": "req-3",
-      "description": "TODO: 요구사항 3",
-      "verificationMethod": "screenshot"
+      "description": "공유 기능 사용 중 오류(이미지 생성 실패, 공유 API 미지원/취소 등)가 조용히 무시되지 않고 사용자에게 명확한 오류/안내 상태로 표시된다.",
+      "verificationMethod": "manual"
     }
   ]
 }
